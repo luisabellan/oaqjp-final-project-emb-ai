@@ -7,4 +7,4 @@ text with the Watson NLP library.
 - `server.py` - the Flask application
 - `test_emotion_detection.py` - the unit tests
 
-Repository: https://github.com/luisabellan/emotion-detector
+Repository: https://github.com/luisabellan/oaqjp-final-project-emb-ai
