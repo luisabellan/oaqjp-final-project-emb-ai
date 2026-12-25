@@ -8,9 +8,15 @@ EMOTIONS = ("anger", "disgust", "fear", "joy", "sadness")
 
 
 def emotion_detector(text_to_analyze):
-    """Return the emotion scores and the dominant emotion of a text."""
+    """Return the emotion scores and the dominant emotion of a text.
+
+    All values are None when the service answers with status code 400.
+    """
     payload = {"raw_document": {"text": text_to_analyze}}
     response = requests.post(URL, json=payload, headers=HEADERS, timeout=30)
+
+    if response.status_code == 400:
+        return dict.fromkeys(EMOTIONS + ("dominant_emotion",))
     response.raise_for_status()
 
     scores = response.json()["emotionPredictions"][0]["emotion"]
