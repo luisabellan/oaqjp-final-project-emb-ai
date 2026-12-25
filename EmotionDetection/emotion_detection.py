@@ -1,4 +1,6 @@
 """Detect emotions in a text with the Watson NLP library."""
+import json
+
 import requests
 
 URL = ("https://sn-watson-emotion.labs.skills.network/v1/"
@@ -19,7 +21,7 @@ def emotion_detector(text_to_analyze):
         return dict.fromkeys(EMOTIONS + ("dominant_emotion",))
     response.raise_for_status()
 
-    scores = response.json()["emotionPredictions"][0]["emotion"]
+    scores = json.loads(response.text)["emotionPredictions"][0]["emotion"]
     result = {emotion: scores[emotion] for emotion in EMOTIONS}
     result["dominant_emotion"] = max(result, key=result.get)
     return result
