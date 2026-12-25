@@ -1,4 +1,4 @@
-# Final Project - Emotion Detector
+# Final project
 
 A Flask web application that detects anger, disgust, fear, joy and sadness in a
 text with the Watson NLP library.
